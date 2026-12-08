@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import '../App.css';
 
 const RegistrationForm = () => {
 
@@ -13,92 +12,111 @@ const RegistrationForm = () => {
     const [submittedData, setSubmittedData] = useState(null);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
-
         setFormData({
             ...formData,
-            [name]: value
+            [e.target.name]: e.target.value
         });
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
         setSubmittedData(formData);
     };
 
     return (
-        <div className="registration-container">
+        <div className="container mt-5">
 
-            <h2>Registration Form</h2>
+            <div className="row justify-content-center">
 
-            <form onSubmit={handleSubmit}>
+                <div className="col-md-5">
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter Your Name"
-                    className="form-control mb-3"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                />
+                    <div className="border border-dark border-2 rounded p-4">
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter Your Email"
-                    className="form-control mb-3"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                />
+                        <h2 className="text-center mb-4">
+                            Registration Form
+                        </h2>
 
-                <input
-                    type="tel"
-                    name="mobile"
-                    placeholder="Enter Your Mobile Number"
-                    className="form-control mb-3"
-                    value={formData.mobile}
-                    onChange={handleChange}
-                    pattern="[0-9]{10}"
-                    maxLength="10"
-                    required
-                />
+                        <form onSubmit={handleSubmit}>
 
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Enter Your Password"
-                    className="form-control mb-3"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                />
+                            <div className="mb-3">
+                                <label>Name</label>
+                                <input
+                                    type="text"
+                                    name="name"
+                                    className="form-control"
+                                    placeholder="Enter Name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
 
-                <button type="submit" className="btn btn-primary w-100">
-                    Register
-                </button>
+                            <div className="mb-3">
+                                <label>Email</label>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    className="form-control"
+                                    placeholder="Enter Email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
 
-            </form>
+                            <div className="mb-3">
+                                <label>Mobile</label>
+                                <input
+                                    type="tel"
+                                    name="mobile"
+                                    className="form-control"
+                                    placeholder="Enter Mobile"
+                                    value={formData.mobile}
+                                    onChange={handleChange}
+                                    pattern="[0-9]{10}"
+                                    required
+                                />
+                            </div>
 
-            {submittedData && (
+                            <div className="mb-3">
+                                <label>Password</label>
+                                <input
+                                    type="password"
+                                    name="password"
+                                    className="form-control"
+                                    placeholder="Enter Password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
 
-                <div className="result-container mt-4">
+                            <button type="submit" className="btn btn-primary w-100">
+                                Register
+                            </button>
 
-                    <h3>Registration Details</h3>
+                        </form>
 
-                    <p><strong>Name:</strong> {submittedData.name}</p>
+                        {submittedData && (
+                            <div className="border rounded p-3 mt-4">
 
-                    <p><strong>Email:</strong> {submittedData.email}</p>
+                                <h4 className="text-center">
+                                    Registration Details
+                                </h4>
 
-                    <p><strong>Mobile:</strong> {submittedData.mobile}</p>
+                                <p>Name: {submittedData.name}</p>
+                                <p>Email: {submittedData.email}</p>
+                                <p>Mobile: {submittedData.mobile}</p>
+                                <p>Password: ********</p>
 
-                    <p><strong>Password:</strong> {submittedData.password}</p>
+                            </div>
+                        )}
+
+                    </div>
 
                 </div>
 
-            )}
+            </div>
 
         </div>
     );
